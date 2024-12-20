@@ -11,6 +11,7 @@ Rsyslog is the default syslogd on Debian systems and is usually installed on Ubu
 If not installed, you can install it by just running the following command:
  
 `sudo apt-get install rsyslog -y or sudo apt install rsyslog -y`
+
 ![Syslog](https://media.licdn.com/dms/image/v2/D4D12AQGqCsbdQJFHPA/article-inline_image-shrink_400_744/article-inline_image-shrink_400_744/0/1658253089130?e=2147483647&v=beta&t=BINYlUukMvgrvVwP3603DR0qIVblXGqwmOK66Ha3vYs)
 
 **Step 2:** Once the installation is completed, start the Rsyslog service and enable it to start at system reboot:
@@ -20,9 +21,9 @@ If not installed, you can install it by just running the following command:
 
 **Step 3:** Set Up Rsyslog Server 
 Next, you will need to set up the Rsyslog server to run in server mode. You can configure it by editing the file **/etc/rsyslog.conf:** 
-`# sudo vi /etc/rsyslog.conf
 
-Enter Insert mode: Press Key 'I'
+`# sudo vi /etc/rsyslog.conf
+Enter Insert mode: Press Key "I"
 Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below; 
 ...
 #################
