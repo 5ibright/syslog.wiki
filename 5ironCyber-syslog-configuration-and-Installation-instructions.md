@@ -50,6 +50,7 @@ Next, you will need to set up the Rsyslog server to run in server mode. You can 
 ![wq](https://media.licdn.com/dms/image/v2/D4D12AQEH00-Ob9n3Dg/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1658253362474?e=2147483647&v=beta&t=HgOSmx1qImr68K5b1a0pUXQW7n1wauYwwnBDS7CN0gE) 
 
 **Note:** To set rsyslog to run on a different TCP port, say TCP port, 50514, uncomment the TCP reception lines and change the port as shown below:
+
     # provides TCP syslog reception
     module(load="imtcp")
     input(type="imtcp" port="50514")
@@ -64,13 +65,13 @@ Next, you will need to set up the Rsyslog server to run in server mode. You can 
 
  ![Rsyslog status](https://media.licdn.com/dms/image/v2/D4D12AQHmp7PYMptImQ/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1658253465493?e=2147483647&v=beta&t=jd216PmoPpom4VN5fku-u66sP7xxkrMppKc7BQCRUT8)
 
-**Step 8: **At this point, Rsyslog gets started and is listening on port 514. Validate the same with the following command: 
+**Step 8:** At this point, Rsyslog gets started and is listening on port 514. Validate the same with the following command: 
 
     ss -antpl | grep 514 or ss -4altunp | grep 514
 
  ![syslog listening](https://media.licdn.com/dms/image/v2/D4D12AQEenPkEZk5f2w/article-inline_image-shrink_400_744/article-inline_image-shrink_400_744/0/1658253543498?e=2147483647&v=beta&t=sOT0Pyzg4p9q6TfEZi_HLQms_u5Y05zUbusIh9qvoSY)
 
-**Step 9: **If firewall is running, open rsyslog through it:
+**Step 9:** If firewall is running, open rsyslog through it:
 
     sudo ufw allow 514/tcp
     sudo ufw allow 514/udp
@@ -79,8 +80,9 @@ Next, you will need to set up the Rsyslog server to run in server mode. You can 
  
     rsyslogd -f /etc/rsyslog.conf -N1
 
-**#OUTPUT: **rsyslogd: version 8.2001.0, config validation run (level 1), master config /etc/rsyslog.conf
-rsyslogd: End of config validation run. Bye.    
+**#OUTPUT:** 
+    #rsyslogd: version 8.2001.0, config validation run (level 1), master config /etc/rsyslog.conf
+    #rsyslogd: End of config validation run. Bye.    
 
 **If all works fine, proceed to restart rsyslog.**
  
