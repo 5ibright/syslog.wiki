@@ -1,7 +1,9 @@
 Welcome to the syslog wiki!
 
 # **How to install and set up Rsyslog Server**
-# **Linux Ubuntu 22.04.1**
+**Supported OS**
+Linux Ubuntu 22.04.1
+Linux Ubuntu 24.04.1
 
 **Step 1:** Install Rsyslog 
 Rsyslog is the default syslogd on Debian systems and is usually installed on Ubuntu 20.04 by default. You can verify this by checking the version of installed rsyslog.
