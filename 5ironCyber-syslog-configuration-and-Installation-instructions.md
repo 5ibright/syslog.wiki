@@ -26,13 +26,13 @@ Next, you will need to set up the Rsyslog server to run in server mode. You can 
 
 `# sudo vi /etc/rsyslog.conf
 Enter Insert mode: Press Key "I"
-Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below'
+Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below`
 
-'#################
+`#################
 #### MODULES ####
-#################'
+#################`
 
-'# provides UDP syslog reception
+`# provides UDP syslog reception
 module(load="imudp")
 input(type="imudp" port="514")
 
