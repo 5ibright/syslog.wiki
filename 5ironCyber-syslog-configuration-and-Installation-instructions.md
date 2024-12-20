@@ -2,7 +2,7 @@ Welcome to the syslog wiki!
 
 # **How to install and set up Rsyslog Server**
 
-**Supported OS**
+**Supported OS:**
     Linux Ubuntu 22.04.1
     Linux Ubuntu 24.04.1
 
