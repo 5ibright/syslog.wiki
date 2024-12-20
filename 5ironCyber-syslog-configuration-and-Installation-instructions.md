@@ -16,7 +16,7 @@ If not installed, you can install it by just running the following command:
 
 **Step 2:** Once the installation is completed, start the Rsyslog service and enable it to start at system reboot:
 
- `sudo systemctl start rsyslog\
+ `sudo systemctl start rsyslog    
  sudo systemctl enable rsyslog`
 
 ![Start Syslog](https://media.licdn.com/dms/image/v2/D4D12AQGijctjPZpjFw/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1658253217707?e=2147483647&v=beta&t=PVu3g36cKA2ENbL7EUue3aRR8poNWOF4eyevb3UdpYU)
