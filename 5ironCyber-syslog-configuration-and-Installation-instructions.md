@@ -16,7 +16,7 @@ If not installed, you can install it by just running the following command:
 
 **Step 2:** Once the installation is completed, start the Rsyslog service and enable it to start at system reboot:
 
- `sudo systemctl start rsyslog
+ `sudo systemctl start rsyslog\
  sudo systemctl enable rsyslog`
 
 ![Start Syslog](https://media.licdn.com/dms/image/v2/D4D12AQGijctjPZpjFw/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1658253217707?e=2147483647&v=beta&t=PVu3g36cKA2ENbL7EUue3aRR8poNWOF4eyevb3UdpYU)
@@ -24,20 +24,20 @@ If not installed, you can install it by just running the following command:
 **Step 3:** Set Up Rsyslog Server 
 Next, you will need to set up the Rsyslog server to run in server mode. You can configure it by editing the file **/etc/rsyslog.conf:** 
 
-`# sudo vi /etc/rsyslog.conf
-Enter Insert mode: Press Key "I"
+`# sudo vi /etc/rsyslog.conf\
+Enter Insert mode: Press Key "I"\
 Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below`
 
-`#################
-#### MODULES ####
+`#################\
+#### MODULES ####\
 #################`
 
-`# provides UDP syslog reception
-module(load="imudp")
-input(type="imudp" port="514")
-
-# provides TCP syslog reception
-module(load="imtcp")
+`# provides UDP syslog reception\
+module(load="imudp")\
+input(type="imudp" port="514")\
+\
+# provides TCP syslog reception\
+module(load="imtcp")\
 input(type="imtcp" port="514")`
 
 **Step 4:** Next, you will need to add the following line to receive and store incoming syslog messages just under the line input(type="imtcp" port="514"): 
