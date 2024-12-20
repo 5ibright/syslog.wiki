@@ -6,39 +6,39 @@ Welcome to the syslog wiki!
 **Step 1:** Install Rsyslog 
 Rsyslog is the default syslogd on Debian systems and is usually installed on Ubuntu 20.04 by default. You can verify this by checking the version of installed rsyslog.
        
-`apt list -a rsyslog`
+    `apt list -a rsyslog`
  
 If not installed, you can install it by just running the following command:
  
-`sudo apt-get install rsyslog -y or sudo apt install rsyslog -y`
+    `sudo apt-get install rsyslog -y or sudo apt install rsyslog -y`
 
 ![Syslog](https://media.licdn.com/dms/image/v2/D4D12AQGqCsbdQJFHPA/article-inline_image-shrink_400_744/article-inline_image-shrink_400_744/0/1658253089130?e=2147483647&v=beta&t=BINYlUukMvgrvVwP3603DR0qIVblXGqwmOK66Ha3vYs)
 
 **Step 2:** Once the installation is completed, start the Rsyslog service and enable it to start at system reboot:
 
- `sudo systemctl start rsyslog    
- sudo systemctl enable rsyslog`
+    `sudo systemctl start rsyslog    
+     sudo systemctl enable rsyslog`
 
 ![Start Syslog](https://media.licdn.com/dms/image/v2/D4D12AQGijctjPZpjFw/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1658253217707?e=2147483647&v=beta&t=PVu3g36cKA2ENbL7EUue3aRR8poNWOF4eyevb3UdpYU)
 
 **Step 3:** Set Up Rsyslog Server 
 Next, you will need to set up the Rsyslog server to run in server mode. You can configure it by editing the file **/etc/rsyslog.conf:** 
 
-`# sudo vi /etc/rsyslog.conf\
-Enter Insert mode: Press Key "I"\
-Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below`
+    `# sudo vi /etc/rsyslog.conf
+    Enter Insert mode: Press Key "I"
+    Find and uncomment the following lines to make your server listens to the udp and tcp ports in the MODULES section as shown below
 
-`#################\
-#### MODULES ####\
-#################`
+    #################
+    #### MODULES ####
+    #################
 
-`# provides UDP syslog reception\
-module(load="imudp")\
-input(type="imudp" port="514")`
+    # provides UDP syslog reception
+    module(load="imudp")
+    input(type="imudp" port="514")
 
-`# provides TCP syslog reception\
-module(load="imtcp")\
-input(type="imtcp" port="514")`
+    # provides TCP syslog reception
+    module(load="imtcp")
+    input(type="imtcp" port="514")`
 
 **Step 4:** Next, you will need to add the following line to receive and store incoming syslog messages just under the line input(type="imtcp" port="514"): 
  `$template RemInputLogs, "/var/log/remotelogs/%FROMHOST-IP%/%PROGRAMNAME%.log"
